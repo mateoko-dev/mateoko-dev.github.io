@@ -1,11 +1,11 @@
 {
-  "at": "2026-12-02T12:13:52.169Z",
+  "at": "2026-12-02T12:17:52.068Z",
   "results": {
-    "laserstamp-home": "ok",
-    "laserstamp-catalog-size-search": "ok",
+    "laserstamp-home": "failed: page.goto: Timeout 60000ms exceeded.",
+    "laserstamp-catalog-size-search": "failed: locator.fill: Timeout 30000ms exceeded.",
     "laserstamp-catalog-mobile": "ok",
     "price-monitor-dashboard": "ok",
-    "save-to-sheet": "failed: worker.evaluate: TypeError: Cannot read properties of undefined (reading 'sync')",
-    "store-composites": "failed: no product screenshot"
+    "save-to-sheet": "ok",
+    "store-composites": "ok"
   }
 }
