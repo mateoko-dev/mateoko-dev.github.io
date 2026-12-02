@@ -1,8 +1,8 @@
 {
-  "at": "2026-12-02T12:17:52.068Z",
+  "at": "2026-12-02T12:21:09.093Z",
   "results": {
-    "laserstamp-home": "failed: page.goto: Timeout 60000ms exceeded.",
-    "laserstamp-catalog-size-search": "failed: locator.fill: Timeout 30000ms exceeded.",
+    "laserstamp-home": "ok",
+    "laserstamp-catalog-size-search": "ok",
     "laserstamp-catalog-mobile": "ok",
     "price-monitor-dashboard": "ok",
     "save-to-sheet": "ok",
