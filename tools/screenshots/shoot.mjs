@@ -1,4 +1,4 @@
-// Takes portfolio screenshots of public pages and of the Save to Sheet extension.
+// Takes portfolio screenshots (rerun: edit this file or run the workflow by hand) of public pages and of the Save to Sheet extension.
 // Runs in GitHub Actions (see .github/workflows/screenshots.yml). Output: img/*.png
 import { chromium } from 'playwright';
 import fs from 'node:fs';
@@ -35,7 +35,7 @@ await safe('laserstamp-catalog-size-search', async () => {
   const w = p.locator('input[name="w"]');
   await w.fill('30');
   await p.locator('input[name="h"]').fill('6');
-  await w.locator('xpath=ancestor::form[1]').locator('button[type="submit"]').click();
+  await p.locator('input[name="h"]').press('Enter');
   await p.waitForTimeout(2000);
   await w.scrollIntoViewIfNeeded();
   await p.evaluate(() => window.scrollBy(0, -140));
@@ -85,8 +85,10 @@ await safe('save-to-sheet', async () => {
     userAgent: UA,
     args: [`--disable-extensions-except=${EXT}`, `--load-extension=${EXT}`]
   });
-  let [sw] = ctx.serviceWorkers();
-  if (!sw) sw = await ctx.waitForEvent('serviceworker', { timeout: 20000 });
+  const isExt = (w) => w.url().startsWith('chrome-extension://');
+  let sw = ctx.serviceWorkers().find(isExt);
+  if (!sw) sw = await ctx.waitForEvent('serviceworker', { predicate: isExt, timeout: 20000 });
+  try {
   const extId = sw.url().split('/')[2];
   await sw.evaluate(() => chrome.storage.sync.set({
     destination: 'sheets',
@@ -141,7 +143,7 @@ await safe('save-to-sheet', async () => {
   await opt.goto(`chrome-extension://${extId}/src/options.html`);
   await opt.waitForTimeout(1200);
   await opt.screenshot({ path: `${OUT}/save-to-sheet-store-3-settings.png` });
-  await ctx.close();
+  } finally { await ctx.close().catch(() => {}); }
 });
 
 // ---------- Chrome Web Store images, 1280x800 ----------
@@ -181,3 +183,4 @@ await safe('store-composites', async () => {
 fs.rmSync(`${OUT}/.product-page.png`, { force: true });
 fs.writeFileSync(`${OUT}/shots-report.json`, JSON.stringify({ at: new Date().toISOString(), results }, null, 2));
 log('done', results);
+process.exit(0);
