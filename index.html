@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matvii Korovin — Scrapers, Chrome extensions, small-business websites</title>
+<meta name="description" content="Web scrapers that deliver data to Google Sheets or a database, custom Chrome extensions, and small-business websites with a real backend. Fixed price, written scope.">
+<meta property="og:title" content="Matvii Korovin — Scrapers, Chrome extensions, websites">
+<meta property="og:description" content="Small, practical tools that save teams hours of manual work.">
+<meta property="og:type" content="website">
+<style>
+@font-face{font-family:"NAMU 1910";src:url("fonts/NAMU-1910.ttf") format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"NAMU 1400";src:url("fonts/NAMU-1400.ttf") format("truetype");font-weight:400;font-display:swap}
+
+/* Korovin Japandi tokens */
+:root{
+  --bg:#1A1C1E; --glass:rgba(37,40,43,.45); --tile:rgba(45,48,51,.55); --track:#2D3033; --elevated:#2A2D30;
+  --border-glass:rgba(58,61,66,.45); --border-top:rgba(255,255,255,.12); --hairline:rgba(58,61,66,.7); --dashed:rgba(98,102,107,.6);
+  --paper:#F5F4F0; --mist:#A1A5AA; --graphite:#62666B;
+  --bamboo:#4A6B53; --water:#527A7A; --moss:#809B73; --sakura:#D89FA5; --straw:#E8C587;
+  --font-display:"NAMU 1910","Playfair Display",Georgia,serif;
+  --font-body:"NAMU 1400","PT Mono","JetBrains Mono",ui-monospace,monospace;
+  /* English long-form copy: NAMU 1400 draws "f" close to "p", so reading text uses a neutral sans. Numbers keep NAMU 1400. */
+  --font-text:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --shadow-glass:inset 1px 1px 2px 0 rgba(255,255,255,.06),inset 0 0 1px 1px rgba(0,0,0,.12),0 1px 0 0 rgba(0,0,0,.25);
+  --shadow-raised:inset .843px .421px 0 0 rgba(255,255,255,.08),inset -.843px -.843px 0 0 rgba(0,0,0,.25),inset 0 0 4.214px 0 rgba(255,255,255,.03),inset 0 1.685px 16.854px 1.685px rgba(0,0,0,.18),0 1.685px 6.742px 0 rgba(0,0,0,.35);
+  --shadow-hover:0 2px 6px 0 rgba(0,0,0,.35),inset 1px 1px 2px 0 rgba(255,255,255,.09),inset 0 0 1px 1px rgba(0,0,0,.12);
+  --shadow-tile:inset 1.685px 1.685px 2.528px 0 rgba(255,255,255,.05),inset 0 0 .843px .843px rgba(0,0,0,.2),0 1.685px 3.371px 0 rgba(0,0,0,.3);
+  --shadow-accent:0 0 8px 0 rgba(74,107,83,.35),0 0 4px 0 rgba(74,107,83,.35);
+  --ease:cubic-bezier(.22,.61,.36,1);
+  --wrap:1120px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--mist);font:400 15px/1.6 var(--font-text)}
+a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+.eyebrow{font:400 11px/1.1 var(--font-display);letter-spacing:.22em;text-transform:uppercase;color:var(--graphite)}
+h1,h2,h3{font-family:var(--font-display);font-weight:400;text-transform:uppercase;color:var(--paper);margin:0}
+h1{font-size:clamp(34px,5.6vw,60px);line-height:1.08;letter-spacing:.06em}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.1;letter-spacing:.12em}
+h3{font-size:18px;line-height:1.15;letter-spacing:.12em}
+p{margin:0}
+.paper{color:var(--paper)}
+.glass{background:var(--glass);border:1px solid var(--border-glass);border-top-color:var(--border-top);border-radius:20px;box-shadow:var(--shadow-glass);-webkit-backdrop-filter:blur(30px);backdrop-filter:blur(30px)}
+.raised{box-shadow:var(--shadow-raised)}
+.tile{background:var(--tile);border-radius:16px;box-shadow:var(--shadow-tile)}
+
+/* header */
+header{position:sticky;top:0;z-index:10;background:rgba(26,28,30,.82);-webkit-backdrop-filter:blur(30px);backdrop-filter:blur(30px);border-bottom:1px solid var(--hairline)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{font:400 14px/1 var(--font-display);letter-spacing:.32em;color:var(--paper);text-decoration:none;text-transform:uppercase}
+.nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0}
+.nav a.link{display:block;padding:8px 14px;border-radius:20px;text-decoration:none;font-size:13px;color:var(--mist);transition:background .16s var(--ease),color .16s var(--ease)}
+.nav a.link:hover{background:rgba(255,255,255,.05);color:var(--paper)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 22px;border-radius:20px;border:0;font:500 14px/1 var(--font-text);text-decoration:none;cursor:pointer;transition:filter .16s var(--ease),transform .16s var(--ease),box-shadow .16s var(--ease)}
+.btn-primary{background:var(--bamboo);color:var(--paper);box-shadow:var(--shadow-accent)}
+.btn-primary:hover{filter:brightness(1.1)}
+.btn-primary:active{transform:scale(.98);filter:brightness(.9);box-shadow:inset 0 2px 4px rgba(0,0,0,.3)}
+.btn-ghost{background:transparent;color:var(--paper);border:1px solid var(--border-glass);border-top-color:var(--border-top)}
+.btn-ghost:hover{background:rgba(255,255,255,.05)}
+
+/* hero */
+.hero{padding-top:96px;padding-bottom:72px;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:48px;align-items:center}
+.hero .lead{font-size:17px;line-height:1.6;margin:24px 0 32px;max-width:560px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+.facts{display:grid;gap:12px;padding:20px}
+.fact{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:baseline;font-size:13px}
+.fact .dash{border-bottom:1px dashed var(--dashed);transform:translateY(-4px)}
+.fact b{font-weight:400;color:var(--paper)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--bamboo);box-shadow:var(--shadow-accent);margin-right:8px;vertical-align:1px}
+
+section{padding:72px 0;border-top:1px solid var(--hairline)}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:end;margin-bottom:40px}
+.sec-head p{max-width:480px}
+
+/* services */
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.service{padding:24px;display:flex;flex-direction:column;gap:14px;transition:box-shadow .24s var(--ease)}
+.service:hover{box-shadow:var(--shadow-hover)}
+.service .num{font:400 12px/1 var(--font-body);color:var(--graphite)}
+.service ul{margin:4px 0 0;padding:0;list-style:none;display:grid;gap:8px;font-size:13px}
+.service li{padding-left:16px;position:relative}
+.service li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:1px;background:var(--mist)}
+.service .foot{margin-top:auto;padding-top:14px;border-top:1px solid var(--hairline);font-size:12px;color:var(--graphite)}
+
+/* cases */
+.case{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px;padding:16px;margin-bottom:16px}
+.case-visual{min-height:300px;padding:20px;display:flex;flex-direction:column;justify-content:center;overflow:hidden;position:relative}
+.case-body{padding:20px 16px;display:flex;flex-direction:column;gap:18px}
+.tag{display:inline-block;padding:5px 10px;border-radius:999px;font-size:11px;letter-spacing:.06em;background:var(--track);color:var(--mist)}
+.tag.ok{background:rgba(74,107,83,.25);color:#B9CDB9}
+.kv{display:grid;gap:10px;font-size:13px}
+.kv div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px}
+.kv dt{color:var(--graphite);text-transform:uppercase;letter-spacing:.1em;font-size:11px;padding-top:2px}
+.kv dd{margin:0;color:var(--mist)}
+.kv dd ul{margin:0;padding-left:16px}
+.stack{display:flex;flex-wrap:wrap;gap:6px}
+.links{display:flex;gap:16px;flex-wrap:wrap;font-size:13px}
+.links a{color:var(--paper);text-decoration:none;border-bottom:1px solid var(--graphite);padding-bottom:2px}
+.links a:hover{border-color:var(--paper)}
+
+/* illustrative mini-UIs (no data claims) */
+.mini-sheet{font-size:11px;display:grid;gap:2px}
+.mini-sheet .r{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:2px}
+.mini-sheet .r span{background:var(--track);padding:7px 8px;border-radius:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini-sheet .h span{background:transparent;color:var(--graphite);text-transform:uppercase;letter-spacing:.1em;font-size:10px}
+.bar{height:6px;border-radius:2px;background:var(--track);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--water)}
+.alert{display:flex;gap:10px;align-items:flex-start;margin-top:14px;padding:12px 14px;border-radius:16px;background:linear-gradient(90deg,rgba(232,197,135,.14),rgba(232,197,135,0) 70%);border-left:1px solid var(--straw);font-size:12px}
+.mini-popup{width:min(280px,100%);margin:0 auto;padding:16px;display:grid;gap:10px}
+.mini-popup .row{display:grid;grid-template-columns:56px minmax(0,1fr);gap:10px;align-items:center}
+.mini-popup .img{height:56px;border-radius:12px;background:var(--track)}
+.mini-popup .field{padding:9px 12px;border-radius:12px;background:var(--tile);border:1px solid var(--border-glass);font-size:12px;color:var(--paper);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini-popup .lbl{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--graphite)}
+.mini-popup .save{text-align:center;padding:10px;border-radius:20px;background:var(--bamboo);color:var(--paper);font-size:12px;box-shadow:var(--shadow-accent)}
+.mini-site{display:grid;gap:10px}
+.mini-site .chrome{display:flex;gap:6px;padding:8px 10px;border-radius:12px 12px 4px 4px;background:var(--track)}
+.mini-site .chrome i{width:8px;height:8px;border-radius:50%;background:var(--graphite)}
+.mini-site .cols{display:grid;grid-template-columns:90px minmax(0,1fr);gap:10px}
+.mini-site .side,.mini-site .main{border-radius:8px;background:var(--track);padding:10px;display:grid;gap:8px;align-content:start}
+.mini-site .ln{height:6px;border-radius:2px;background:rgba(161,165,170,.25)}
+.mini-site .ln.a{background:var(--bamboo);width:70%}
+.mini-site .tbl{display:grid;gap:4px}
+.mini-site .tbl div{height:18px;border-radius:4px;background:rgba(26,28,30,.6)}
+.illu{position:absolute;right:14px;bottom:12px;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--graphite)}
+
+/* process */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;counter-reset:s}
+.step{padding:22px;display:grid;gap:10px;align-content:start}
+.step::before{counter-increment:s;content:"0" counter(s);font:400 32px/1 var(--font-body);color:var(--paper)}
+.step p{font-size:13px}
+.note{margin-top:16px;padding:16px 18px;border-radius:16px;background:linear-gradient(90deg,rgba(216,159,165,.12),rgba(216,159,165,0) 60%);border-left:1px solid var(--sakura);font-size:13px}
+
+/* contact */
+.contact{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:16px}
+.contact-info{padding:28px;display:flex;flex-direction:column;gap:20px}
+form{padding:28px;display:grid;gap:14px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+label{display:grid;gap:8px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mist)}
+input,select,textarea{width:100%;padding:12px 14px;border-radius:16px;background:var(--tile);border:1px solid var(--border-glass);color:var(--paper);font:400 14px/1.45 var(--font-text);outline:none;transition:border-color .16s var(--ease)}
+input:focus,select:focus,textarea:focus{border-color:var(--graphite)}
+textarea{min-height:130px;resize:vertical}
+select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--mist) 50%),linear-gradient(135deg,var(--mist) 50%,transparent 50%);background-position:calc(100% - 20px) 52%,calc(100% - 15px) 52%;background-size:5px 5px;background-repeat:no-repeat}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.form-foot{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.status{font-size:13px;min-height:20px}
+.status.ok{color:var(--moss)} .status.err{color:var(--sakura)}
+
+footer{border-top:1px solid var(--hairline);padding:32px 0 48px;font-size:12px;color:var(--graphite)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+[hidden]{display:none!important}
+
+@media (max-width:900px){
+  .hero,.sec-head,.case,.contact{grid-template-columns:minmax(0,1fr)}
+  .grid3{grid-template-columns:minmax(0,1fr)}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero{padding-top:56px;padding-bottom:48px}
+  .nav ul{display:none}
+}
+@media (max-width:520px){.steps,.two{grid-template-columns:minmax(0,1fr)}.kv div{grid-template-columns:minmax(0,1fr);gap:4px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top">Korovin</a>
+    <ul>
+      <li><a class="link" href="#work">Work</a></li>
+      <li><a class="link" href="#services">Services</a></li>
+      <li><a class="link" href="#process">Process</a></li>
+      <li><a class="link" href="#contact">Contact</a></li>
+    </ul>
+    <a class="btn btn-primary" href="#contact" style="padding:10px 18px;font-size:13px">Get a quote</a>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <div>
+      <div class="eyebrow"><span class="dot"></span>Available for new projects</div>
+      <h1 style="margin-top:20px">Scrapers, Chrome extensions and websites for small business</h1>
+      <p class="lead">I build small, practical tools that replace manual copy‑paste work. Data lands where your team already works: a Google Sheet, a CSV or your own database.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="#contact">Describe your task →</a>
+        <a class="btn btn-ghost" href="#work">See work</a>
+      </div>
+    </div>
+    <aside class="glass raised facts" aria-label="Key facts">
+      <div class="eyebrow" style="margin-bottom:6px">How I work</div>
+      <div class="fact"><span>Pricing</span><span class="dash"></span><b>Fixed, agreed upfront</b></div>
+      <div class="fact"><span>Scope</span><span class="dash"></span><b>Written before start</b></div>
+      <div class="fact"><span>Bug fixes</span><span class="dash"></span><b>14 days free</b></div>
+      <div class="fact"><span>Handover</span><span class="dash"></span><b>Code + short guide</b></div>
+      <div class="fact"><span>Time zone</span><span class="dash"></span><b>UTC+7</b></div>
+    </aside>
+  </div>
+
+  <!-- WORK -->
+  <section id="work">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><div class="eyebrow">Selected work</div><h2 style="margin-top:14px">Projects</h2></div>
+        <p>Each project shows the task, what was built and how it runs. Code is public where possible.</p>
+      </div>
+
+      <!-- Case 1 -->
+      <article class="glass case">
+        <div class="tile case-visual" aria-hidden="true">
+          <div class="mini-sheet">
+            <div class="r h"><span>Product</span><span>Store</span><span>Price</span><span>24h</span></div>
+            <div class="r"><span>Commuter e‑bike</span><span>Store A</span><span>$ —</span><span style="color:var(--moss)">▼</span></div>
+            <div class="r"><span>Fixed‑gear bike</span><span>Store B</span><span>$ —</span><span>·</span></div>
+            <div class="r"><span>Cargo e‑bike</span><span>Store C</span><span>$ —</span><span style="color:var(--sakura)">▲</span></div>
+            <div class="r"><span>Folding e‑bike</span><span>Store C</span><span>$ —</span><span>·</span></div>
+          </div>
+          <div class="alert"><span style="color:var(--straw)">●</span><span class="paper">Price drop alert → Telegram</span></div>
+          <span class="illu">Illustration</span>
+        </div>
+        <div class="case-body">
+          <div style="display:flex;gap:8px;flex-wrap:wrap"><span class="tag ok">Web scraping</span><span class="tag">Runs daily</span></div>
+          <h3>Competitor price monitor for Shopify stores</h3>
+          <dl class="kv">
+            <div><dt>Task</dt><dd>“I want to see my competitors’ prices in Google Sheets every morning and get a message when someone drops a price.”</dd></div>
+            <div><dt>Built</dt><dd><ul>
+              <li>Daily collection of 4,305 product variants from 3 bicycle and e‑bike stores on Shopify, scheduled with GitHub Actions</li>
+              <li>Price history per variant in Supabase; Google Sheet with price, sale price, % change, stock and link</li>
+              <li>Telegram alert when a price drops by 5% or more; public dashboard refreshed after every run</li>
+            </ul></dd></div>
+            <div><dt>Detail</dt><dd>Shopify shows prices in the visitor’s local currency. The collector requests the US market and checks which currency the store actually served, so prices in different currencies are never compared.</dd></div>
+            <div><dt>Stack</dt><dd class="stack"><span class="tag">Node.js 22</span><span class="tag">Supabase</span><span class="tag">Google Apps Script</span><span class="tag">Telegram Bot API</span><span class="tag">GitHub Actions</span></dd></div>
+          </dl>
+          <div class="links" data-links="case1">
+            <a href="#" data-cfg="case1.repo" target="_blank" rel="noopener">GitHub</a>
+            <a href="#" data-cfg="case1.demo" target="_blank" rel="noopener">Live dashboard</a>
+            <a href="#" data-cfg="case1.video" target="_blank" rel="noopener">60‑second demo</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Case 2 -->
+      <article class="glass case">
+        <div class="tile case-visual" aria-hidden="true">
+          <div class="glass mini-popup">
+            <div class="row"><div class="img"></div><div style="display:grid;gap:6px"><span class="lbl">Name</span><div class="field">Commuter e‑bike, step‑through</div></div></div>
+            <div style="display:grid;grid-template-columns:minmax(0,1fr) 70px;gap:8px">
+              <div style="display:grid;gap:6px"><span class="lbl">Price</span><div class="field">—</div></div>
+              <div style="display:grid;gap:6px"><span class="lbl">Cur.</span><div class="field">USD</div></div>
+            </div>
+            <div style="display:grid;gap:6px"><span class="lbl">SKU</span><div class="field">—</div></div>
+            <div class="save">Save to sheet</div>
+          </div>
+          <span class="illu">Illustration</span>
+        </div>
+        <div class="case-body">
+          <div style="display:flex;gap:8px;flex-wrap:wrap"><span class="tag ok">Chrome extension</span><span class="tag">Manifest V3</span></div>
+          <h3>Save to Sheet: product clipper</h3>
+          <dl class="kv">
+            <div><dt>Task</dt><dd>“Our managers copy product cards from supplier sites into a spreadsheet by hand.”</dd></div>
+            <div><dt>Built</dt><dd><ul>
+              <li>One click reads name, price, currency, SKU, image and link from the open product page</li>
+              <li>Four reading layers: schema.org JSON‑LD, microdata, meta tags, page heuristics; any price format</li>
+              <li>Sends rows to Google Sheets (Apps Script) or Supabase; right‑click and keyboard shortcut for quick save</li>
+            </ul></dd></div>
+            <div><dt>Privacy</dt><dd>Reads only the page you click on, with no access to other sites. No developer server.</dd></div>
+            <div><dt>Stack</dt><dd class="stack"><span class="tag">Chrome Extensions MV3</span><span class="tag">JavaScript</span><span class="tag">Apps Script</span><span class="tag">Supabase RLS</span></dd></div>
+          </dl>
+          <div class="links">
+            <a href="#" data-cfg="case2.repo" target="_blank" rel="noopener">GitHub</a>
+            <a href="#" data-cfg="case2.store" target="_blank" rel="noopener">Chrome Web Store</a>
+            <a href="#" data-cfg="case2.video" target="_blank" rel="noopener">Demo video</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Case 3 -->
+      <article class="glass case">
+        <div class="tile case-visual" aria-hidden="true">
+          <div class="mini-site">
+            <div class="chrome"><i></i><i></i><i></i></div>
+            <div class="cols">
+              <div class="side"><div class="ln a"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div></div>
+              <div class="main"><div class="ln" style="width:40%"></div><div class="tbl"><div></div><div></div><div></div><div></div><div></div></div></div>
+            </div>
+          </div>
+          <span class="illu">Illustration</span>
+        </div>
+        <div class="case-body">
+          <div style="display:flex;gap:8px;flex-wrap:wrap"><span class="tag ok">Website + backend</span><span class="tag">Real client</span></div>
+          <h3 data-cfg-text="case3.title">Website with admin panel for a family business</h3>
+          <dl class="kv">
+            <div><dt>Task</dt><dd data-cfg-text="case3.task">A small business needed a website it can update itself, with its data stored in one place.</dd></div>
+            <div><dt>Built</dt><dd><ul>
+              <li>Public website</li>
+              <li>Database and file storage on Supabase</li>
+              <li>Login and admin panel to manage content without a developer</li>
+            </ul></dd></div>
+            <div><dt>Client</dt><dd data-cfg-text="case3.client">Family business.</dd></div>
+            <div><dt>Stack</dt><dd class="stack"><span class="tag">HTML / JS</span><span class="tag">Supabase Auth</span><span class="tag">Postgres</span><span class="tag">Storage</span></dd></div>
+          </dl>
+          <div class="links">
+            <a href="#" data-cfg="case3.site" target="_blank" rel="noopener">Live site</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><div class="eyebrow">Services</div><h2 style="margin-top:14px">What I build</h2></div>
+        <p>Three kinds of small products. Each comes with a fixed price after a short brief.</p>
+      </div>
+      <div class="grid3">
+        <div class="glass service">
+          <span class="num">01</span>
+          <h3>Web scraping</h3>
+          <p>Prices, catalogs or listings collected once or on a schedule, cleaned and delivered.</p>
+          <ul><li>Google Sheets, CSV or database</li><li>Daily or hourly runs</li><li>Change alerts by email or Telegram</li><li>Monthly maintenance when sites change</li></ul>
+          <p class="foot">Public data only</p>
+        </div>
+        <div class="glass service">
+          <span class="num">02</span>
+          <h3>Chrome extensions</h3>
+          <p>A button in the browser that removes a repetitive step from your team’s day.</p>
+          <ul><li>Save page data to a sheet or database</li><li>Autofill and form helpers</li><li>Manifest V2 → V3 migration</li><li>Chrome Web Store publishing</li></ul>
+          <p class="foot">Manifest V3</p>
+        </div>
+        <div class="glass service">
+          <span class="num">03</span>
+          <h3>Websites &amp; internal tools</h3>
+          <p>Landing pages and small web apps with a real backend, not just a static page.</p>
+          <ul><li>Landing page with a working form</li><li>Admin panel, catalog, client area</li><li>Login, database, file storage</li><li>Leads saved to a table</li></ul>
+          <p class="foot">Supabase backend</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section id="process">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><div class="eyebrow">Process</div><h2 style="margin-top:14px">How a project runs</h2></div>
+        <p>Short, written, predictable. You always know what you get, by when, and for how much.</p>
+      </div>
+      <div class="steps">
+        <div class="glass step"><h3>Brief</h3><p>You describe the task. I reply with a plan, a fixed price and a deadline in writing.</p></div>
+        <div class="glass step"><h3>First version</h3><p>I share a working version early, so we fix direction before details.</p></div>
+        <div class="glass step"><h3>Delivery</h3><p>Final code, setup on your accounts, a short guide. Two rounds of changes included.</p></div>
+        <div class="glass step"><h3>Support</h3><p>14 days of free bug fixes. Optional monthly support for scrapers.</p></div>
+      </div>
+      <div class="note"><span class="paper">I don’t take:</span> scraping of personal data, data behind logins you don’t own, CAPTCHA or authorization bypass.</div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="wrap contact">
+      <div class="glass contact-info">
+        <div class="eyebrow">Contact</div>
+        <h2>Tell me what takes your team too long</h2>
+        <p>One or two sentences are enough. I’ll reply with questions or a plan, price and deadline.</p>
+        <div class="links" style="margin-top:auto">
+          <a href="#" data-cfg="links.upwork" target="_blank" rel="noopener">Upwork</a>
+          <a href="#" data-cfg="links.fiverr" target="_blank" rel="noopener">Fiverr</a>
+          <a href="#" data-cfg="links.github" target="_blank" rel="noopener">GitHub</a>
+          <a href="#" data-cfg="links.email">Email</a>
+        </div>
+      </div>
+      <form class="glass raised" id="lead" novalidate>
+        <div class="two">
+          <label>Name<input name="name" autocomplete="name" required maxlength="120"></label>
+          <label>Email<input name="email" type="email" autocomplete="email" required maxlength="200"></label>
+        </div>
+        <div class="two">
+          <label>Service<select name="service">
+            <option value="scraping">Web scraping</option>
+            <option value="extension">Chrome extension</option>
+            <option value="website">Website / internal tool</option>
+            <option value="other">Not sure yet</option>
+          </select></label>
+          <label>Budget<select name="budget">
+            <option value="">Prefer not to say</option>
+            <option value="<100">Under $100</option>
+            <option value="100-300">$100 – 300</option>
+            <option value="300-1000">$300 – 1,000</option>
+            <option value="1000+">$1,000+</option>
+          </select></label>
+        </div>
+        <label>Task<textarea name="message" required maxlength="4000" placeholder="What should the tool do, and where should the result end up?"></textarea></label>
+        <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+        <div class="form-foot">
+          <button class="btn btn-primary" type="submit">Send request</button>
+          <span class="status" id="status" role="status" aria-live="polite"></span>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="y"></span> Matvii Korovin</span>
+    <span>Scrapers · Chrome extensions · Websites</span>
+  </div>
+</footer>
+
+<script>
+/* ===== Fill in before deploying ===== */
+const CONFIG = {
+  supabaseUrl: '',          // https://xxxx.supabase.co
+  supabaseKey: '',          // anon / publishable key (leads table is insert-only)
+  links: { upwork: '', fiverr: '', github: 'https://github.com/mateoko-dev', email: '' },   // email: mailto:you@domain.com
+  case1: { repo: 'https://github.com/mateoko-dev/shopify-price-monitor', demo: 'https://mateoko-dev.github.io/shopify-price-monitor/', video: '' },
+  case2: { repo: '', store: '', video: '' },
+  case3: { site: '', title: '', task: '', client: '' }
+};
+/* ==================================== */
+
+const get = (path) => path.split('.').reduce((o, k) => (o || {})[k], CONFIG);
+
+// Links: hide any link without a URL, hide a link row if it ends up empty
+document.querySelectorAll('[data-cfg]').forEach((a) => {
+  const url = get(a.dataset.cfg);
+  if (url) a.href = url; else a.hidden = true;
+});
+document.querySelectorAll('.links').forEach((row) => {
+  if (![...row.querySelectorAll('a')].some((a) => !a.hidden)) row.hidden = true;
+});
+// Optional text overrides for case 3
+document.querySelectorAll('[data-cfg-text]').forEach((el) => {
+  const t = get(el.dataset.cfgText);
+  if (t) el.textContent = t;
+});
+document.getElementById('y').textContent = new Date().getFullYear();
+
+// Lead form → Supabase REST (insert-only RLS), mailto fallback
+const form = document.getElementById('lead');
+const status = document.getElementById('status');
+const say = (t, k = '') => { status.textContent = t; status.className = 'status ' + k; };
+
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const d = Object.fromEntries(new FormData(form));
+  if (d.website) return say('Thanks!', 'ok');                       // honeypot
+  if (!d.name.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email) || d.message.trim().length < 10) {
+    return say('Please add your name, a valid email and a few words about the task.', 'err');
+  }
+  const lead = { name: d.name.trim(), email: d.email.trim(), service: d.service, budget: d.budget || null,
+                 message: d.message.trim(), source: location.hostname || 'local' };
+
+  if (!CONFIG.supabaseUrl || !CONFIG.supabaseKey) {
+    if (CONFIG.links.email) {
+      const body = encodeURIComponent(`${lead.message}\n\nService: ${lead.service}\nBudget: ${lead.budget || '-'}\n${lead.name} <${lead.email}>`);
+      location.href = `${CONFIG.links.email}?subject=${encodeURIComponent('Project request: ' + lead.service)}&body=${body}`;
+      return;
+    }
+    return say('The form is not connected yet.', 'err');
+  }
+
+  const btn = form.querySelector('button'); btn.disabled = true; say('Sending…');
+  try {
+    const res = await fetch(CONFIG.supabaseUrl.replace(/\/$/, '') + '/rest/v1/leads', {
+      method: 'POST',
+      headers: { apikey: CONFIG.supabaseKey, Authorization: 'Bearer ' + CONFIG.supabaseKey,
+                 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+      body: JSON.stringify(lead)
+    });
+    if (!res.ok) throw new Error(res.status);
+    form.reset(); say('Sent. I’ll reply within one working day.', 'ok');
+  } catch {
+    say('Could not send. Please try again or use one of the links.', 'err');
+  } finally { btn.disabled = false; }
+});
+</script>
+</body>
+</html>
