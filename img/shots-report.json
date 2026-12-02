@@ -1,0 +1,11 @@
+{
+  "at": "2026-12-02T12:13:52.169Z",
+  "results": {
+    "laserstamp-home": "ok",
+    "laserstamp-catalog-size-search": "ok",
+    "laserstamp-catalog-mobile": "ok",
+    "price-monitor-dashboard": "ok",
+    "save-to-sheet": "failed: worker.evaluate: TypeError: Cannot read properties of undefined (reading 'sync')",
+    "store-composites": "failed: no product screenshot"
+  }
+}
