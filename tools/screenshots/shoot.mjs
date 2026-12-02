@@ -90,7 +90,10 @@ await safe('save-to-sheet', async () => {
   if (!sw) sw = await ctx.waitForEvent('serviceworker', { predicate: isExt, timeout: 20000 });
   try {
   const extId = sw.url().split('/')[2];
-  await sw.evaluate(() => chrome.storage.sync.set({
+  // chrome.* calls go through an extension page: more reliable than evaluating in the worker
+  const ext = await ctx.newPage();
+  await ext.goto(`chrome-extension://${extId}/src/options.html`);
+  await ext.evaluate(() => chrome.storage.sync.set({
     destination: 'sheets',
     sheetsUrl: 'https://script.google.com/macros/s/AKfycbDEMO/exec',
     sheetsToken: 'demo',
@@ -110,7 +113,7 @@ await safe('save-to-sheet', async () => {
         if (await b.count()) { await b.first().click().catch(() => {}); break; }
       }
       await page.waitForTimeout(1000);
-      const r = await sw.evaluate(async (u) => {
+      const r = await ext.evaluate(async (u) => {
         const tabs = await chrome.tabs.query({});
         const t = tabs.find((x) => x.url === u) || tabs.filter((x) => x.url && x.url.startsWith('http')).pop();
         const [res] = await chrome.scripting.executeScript({ target: { tabId: t.id }, files: ['src/extractor.js'] });
@@ -167,7 +170,7 @@ await safe('store-composites', async () => {
   // 2: the row it produces (a sheet-like table built from the real extracted data)
   const cols = ['name', 'price', 'currency', 'sku', 'url', 'saved_at'];
   await p.setContent(`<html><body style="margin:0;width:1280px;height:800px;background:#1A1C1E;font:15px -apple-system,Segoe UI,Roboto,sans-serif;color:#F5F4F0;display:flex;flex-direction:column;justify-content:center;padding:0 72px;box-sizing:border-box">
-    <div style="font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:#A1A5AA;margin-bottom:14px">Google Sheets · Products</div>
+    <div style="font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:#A1A5AA;margin-bottom:14px">What lands in your sheet</div>
     <div style="font-size:34px;font-weight:600;margin-bottom:28px">One click. One row. Every field.</div>
     <table style="border-collapse:collapse;background:#fff;color:#1f1f1f;border-radius:10px;overflow:hidden;width:100%;font-size:14px">
       <tr style="background:#e8eaed;font-weight:600">${['', ...cols].map((c) => `<td style="padding:10px 12px;border:1px solid #d0d3d6">${c}</td>`).join('')}</tr>
