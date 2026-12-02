@@ -291,20 +291,22 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
           <span class="illu">Illustration</span>
         </div>
         <div class="case-body">
-          <div style="display:flex;gap:8px;flex-wrap:wrap"><span class="tag ok">Website + backend</span><span class="tag">Real client</span></div>
-          <h3 data-cfg-text="case3.title">Website with admin panel for a family business</h3>
+          <div style="display:flex;gap:8px;flex-wrap:wrap"><span class="tag ok">Website + admin panel</span><span class="tag">Real client</span><span class="tag">UA / EN</span></div>
+          <h3>LaserStamp: catalog site for an engraving workshop</h3>
           <dl class="kv">
-            <div><dt>Task</dt><dd data-cfg-text="case3.task">A small business needed a website it can update itself, with its data stored in one place.</dd></div>
+            <div><dt>Task</dt><dd>The workshop’s main product is SRS airbag replacement dies. The catalog was a single image assembled in CorelDRAW, re‑exported and re‑sent to every customer after each change.</dd></div>
             <div><dt>Built</dt><dd><ul>
-              <li>Public website</li>
-              <li>Database and file storage on Supabase</li>
-              <li>Login and admin panel to manage content without a developer</li>
+              <li>Searchable catalog of 227 SRS airbag dies in 7 sections: search by number or text, or by the original’s size in mm (±1 mm), table and tile views, cart</li>
+              <li>Admin panel: the owner adds and edits catalog positions himself, no designer or developer needed</li>
+              <li>Pages for the other services (embossing stamps, laser engraving, design), Ukrainian and English versions with SEO markup</li>
             </ul></dd></div>
-            <div><dt>Client</dt><dd data-cfg-text="case3.client">Family business.</dd></div>
-            <div><dt>Stack</dt><dd class="stack"><span class="tag">HTML / JS</span><span class="tag">Supabase Auth</span><span class="tag">Postgres</span><span class="tag">Storage</span></dd></div>
+            <div><dt>Result</dt><dd>The owner keeps the catalog up to date himself instead of redrawing and resending a file. With SEO in Ukrainian and English, clients now come not only from Ukraine but also from the UK, Spain and Romania.</dd></div>
+            <div><dt>Client</dt><dd>Family business.</dd></div>
+            <div><dt>Stack</dt><dd class="stack"><span class="tag">Astro</span><span class="tag">Admin panel</span><span class="tag">i18n + hreflang</span><span class="tag">Schema.org</span><span class="tag">Cloudflare</span></dd></div>
           </dl>
           <div class="links">
             <a href="#" data-cfg="case3.site" target="_blank" rel="noopener">Live site</a>
+            <a href="#" data-cfg="case3.catalog" target="_blank" rel="noopener">SRS catalog</a>
           </div>
         </div>
       </article>
@@ -421,7 +423,7 @@ const CONFIG = {
   links: { upwork: '', fiverr: '', github: 'https://github.com/mateoko-dev', email: '' },   // email: mailto:you@domain.com
   case1: { repo: 'https://github.com/mateoko-dev/shopify-price-monitor', demo: 'https://mateoko-dev.github.io/shopify-price-monitor/', video: '' },
   case2: { repo: 'https://github.com/mateoko-dev/save-to-sheet', store: '', video: '' },
-  case3: { site: '', title: '', task: '', client: '' }
+  case3: { site: 'https://laserstamp.org/en', catalog: 'https://laserstamp.org/en/srs' }
 };
 /* ==================================== */
 
