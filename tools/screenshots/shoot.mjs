@@ -23,7 +23,7 @@ const desk = await browser.newContext({ viewport: { width: 1440, height: 900 }, 
 
 await safe('laserstamp-home', async () => {
   const p = await desk.newPage();
-  await p.goto('https://laserstamp.org/en', { waitUntil: 'networkidle', timeout: 60000 });
+  await p.goto('https://laserstamp.org/en', { waitUntil: 'load', timeout: 60000 });
   await p.waitForTimeout(1500);
   await p.screenshot({ path: `${OUT}/laserstamp-home.png` });
   await p.close();
@@ -31,7 +31,8 @@ await safe('laserstamp-home', async () => {
 
 await safe('laserstamp-catalog-size-search', async () => {
   const p = await desk.newPage();
-  await p.goto('https://laserstamp.org/en/srs', { waitUntil: 'networkidle', timeout: 60000 });
+  await p.goto('https://laserstamp.org/en/srs', { waitUntil: 'load', timeout: 60000 });
+  await p.waitForTimeout(1500);
   const w = p.locator('input[name="w"]');
   await w.fill('30');
   await p.locator('input[name="h"]').fill('6');
@@ -47,7 +48,7 @@ await safe('laserstamp-catalog-size-search', async () => {
 await safe('laserstamp-catalog-mobile', async () => {
   const m = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true, userAgent: UA });
   const p = await m.newPage();
-  await p.goto('https://laserstamp.org/en/srs', { waitUntil: 'networkidle', timeout: 60000 });
+  await p.goto('https://laserstamp.org/en/srs', { waitUntil: 'load', timeout: 60000 });
   await p.waitForTimeout(1500);
   await p.screenshot({ path: `${OUT}/laserstamp-mobile.png` });
   await m.close();
@@ -108,9 +109,10 @@ await safe('save-to-sheet', async () => {
       await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 45000 });
       await page.waitForTimeout(4000);
       // dismiss common cookie banners
-      for (const t of ['Accept All', 'Accept all', 'Accept', 'I agree', 'Got it']) {
+      // close cookie banners, declining non-essential cookies where the site offers it
+      for (const t of ['Reject All Cookies', 'Reject All', 'Reject all', 'Decline', 'Accept All Cookies', 'Accept All', 'Accept all', 'Accept', 'I agree', 'Got it']) {
         const b = page.getByRole('button', { name: t, exact: true });
-        if (await b.count()) { await b.first().click().catch(() => {}); break; }
+        if (await b.count()) { await b.first().click().catch(() => {}); await page.waitForTimeout(800); break; }
       }
       await page.waitForTimeout(1000);
       const r = await ext.evaluate(async (u) => {

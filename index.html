@@ -126,6 +126,10 @@ section{padding:72px 0;border-top:1px solid var(--hairline)}
 .mini-site .ln.a{background:var(--bamboo);width:70%}
 .mini-site .tbl{display:grid;gap:4px}
 .mini-site .tbl div{height:18px;border-radius:4px;background:rgba(26,28,30,.6)}
+.case-visual.shot{padding:0;min-height:0;display:block;overflow:hidden;align-self:start}
+.case-visual.shot img{width:100%;height:auto;display:block;border-radius:16px}
+.case-visual.shots2{display:grid;gap:8px;background:transparent;box-shadow:none}
+a.case-visual.shot{transition:box-shadow .24s var(--ease)}a.case-visual.shot:hover{box-shadow:var(--shadow-hover)}
 .illu{position:absolute;right:14px;bottom:12px;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--graphite)}
 
 /* process */
@@ -211,17 +215,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
       <!-- Case 1 -->
       <article class="glass case">
-        <div class="tile case-visual" aria-hidden="true">
-          <div class="mini-sheet">
-            <div class="r h"><span>Product</span><span>Store</span><span>Price</span><span>24h</span></div>
-            <div class="r"><span>Commuter e‑bike</span><span>Store A</span><span>$ —</span><span style="color:var(--moss)">▼</span></div>
-            <div class="r"><span>Fixed‑gear bike</span><span>Store B</span><span>$ —</span><span>·</span></div>
-            <div class="r"><span>Cargo e‑bike</span><span>Store C</span><span>$ —</span><span style="color:var(--sakura)">▲</span></div>
-            <div class="r"><span>Folding e‑bike</span><span>Store C</span><span>$ —</span><span>·</span></div>
-          </div>
-          <div class="alert"><span style="color:var(--straw)">●</span><span class="paper">Price drop alert → Telegram</span></div>
-          <span class="illu">Illustration</span>
-        </div>
+        <a class="tile case-visual shot" href="https://mateoko-dev.github.io/shopify-price-monitor/" target="_blank" rel="noopener"><img src="img/price-monitor-dashboard.png" alt="Price monitor dashboard: 4,305 variants from 3 Shopify stores" loading="lazy"></a>
         <div class="case-body">
           <div style="display:flex;gap:8px;flex-wrap:wrap"><span class="tag ok">Web scraping</span><span class="tag">Runs daily</span></div>
           <h3>Competitor price monitor for Shopify stores</h3>
@@ -245,18 +239,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
       <!-- Case 2 -->
       <article class="glass case">
-        <div class="tile case-visual" aria-hidden="true">
-          <div class="glass mini-popup">
-            <div class="row"><div class="img"></div><div style="display:grid;gap:6px"><span class="lbl">Name</span><div class="field">Commuter e‑bike, step‑through</div></div></div>
-            <div style="display:grid;grid-template-columns:minmax(0,1fr) 70px;gap:8px">
-              <div style="display:grid;gap:6px"><span class="lbl">Price</span><div class="field">—</div></div>
-              <div style="display:grid;gap:6px"><span class="lbl">Cur.</span><div class="field">USD</div></div>
-            </div>
-            <div style="display:grid;gap:6px"><span class="lbl">SKU</span><div class="field">—</div></div>
-            <div class="save">Save to sheet</div>
-          </div>
-          <span class="illu">Illustration</span>
-        </div>
+        <div class="tile case-visual shot"><img src="img/save-to-sheet-store-1-popup.png" alt="Save to Sheet popup on a Specialized product page" loading="lazy"></div>
         <div class="case-body">
           <div style="display:flex;gap:8px;flex-wrap:wrap"><span class="tag ok">Chrome extension</span><span class="tag">Manifest V3</span></div>
           <h3>Save to Sheet: product clipper</h3>
@@ -280,16 +263,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
       <!-- Case 3 -->
       <article class="glass case">
-        <div class="tile case-visual" aria-hidden="true">
-          <div class="mini-site">
-            <div class="chrome"><i></i><i></i><i></i></div>
-            <div class="cols">
-              <div class="side"><div class="ln a"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div></div>
-              <div class="main"><div class="ln" style="width:40%"></div><div class="tbl"><div></div><div></div><div></div><div></div><div></div></div></div>
-            </div>
-          </div>
-          <span class="illu">Illustration</span>
-        </div>
+        <div class="tile case-visual shot shots2"><img src="img/laserstamp-catalog.png" alt="LaserStamp SRS catalog: search by original size 30 × 6 mm" loading="lazy"><img src="img/laserstamp-admin.png" alt="LaserStamp admin panel: positions, prices, publish" loading="lazy"></div>
         <div class="case-body">
           <div style="display:flex;gap:8px;flex-wrap:wrap"><span class="tag ok">Website + admin panel</span><span class="tag">Real client</span><span class="tag">UA / EN</span></div>
           <h3>LaserStamp: catalog site for an engraving workshop</h3>
