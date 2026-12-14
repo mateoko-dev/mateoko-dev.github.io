@@ -15,7 +15,7 @@ p{margin:0 0 12px} a{color:#9FC1C1} .muted{color:#62666B;font-size:14px}
 <body>
 <main>
   <h1>Privacy Policy — Save to Sheet</h1>
-  <p class="muted">Chrome extension “Save to Sheet — Product Clipper”. Last updated: December 2, 2026.</p>
+  <p class="muted">Chrome extension “Save to Sheet — Product Clipper”. Last updated: December 13, 2026.</p>
 
   <h2>What the extension reads</h2>
   <p>Only when you click the extension icon, use the context menu item or the keyboard shortcut, it reads product information from the current page: product name, price, currency, SKU, brand, image URL, availability, page URL and domain.</p>
@@ -24,16 +24,23 @@ p{margin:0 0 12px} a{color:#9FC1C1} .muted{color:#62666B;font-size:14px}
   <p>It does not read pages in the background, browsing history, form inputs, passwords, cookies or any personal information.</p>
 
   <h2>Where data goes</h2>
-  <p>Product data is sent only to the destination you configure yourself: your own Google Apps Script web app or your own Supabase project. The developer has no server and receives no data.</p>
+  <p>Product data is sent only to the destination you choose: a spreadsheet in your own Google Drive (through the Google Sheets API), your own Google Apps Script web app, or your own Supabase project. The developer has no server and receives no data.</p>
+
+  <h2>Google account access</h2>
+  <p>If you press Connect Google, the extension asks for one permission, <code>drive.file</code>. It lets the extension create a spreadsheet and work with files it created itself. It cannot see or open your other Drive files. The extension uses this access only to create the spreadsheet, read its header row and tab names, and add the products you save. It does not request your name or email address.</p>
+  <p>The Google access token is issued and kept by Chrome. The extension does not store it and sends it only to Google.</p>
+  <p>Disconnect in Settings withdraws the permission and signs the extension out. You can also remove Save to Sheet at <a href="https://myaccount.google.com/connections">myaccount.google.com/connections</a>. The spreadsheet stays in your Drive until you delete it.</p>
+  <p>The use of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
 
   <h2>What is stored</h2>
-  <p>Your settings (destination URL, token or key, selected fields) and a counter of saved items are kept in Chrome sync storage under your Google account.</p>
+  <p>Your settings (spreadsheet ID, destination URL, token or key for the advanced destinations, selected fields) and a counter of saved items are kept in Chrome sync storage under your Google account.</p>
 
   <h2>Sharing and sale</h2>
   <p>No data is sold, shared with third parties, or used for advertising, creditworthiness or lending.</p>
 
   <h2>Contact</h2>
   <p>Questions or requests: <a href="https://github.com/mateoko-dev/save-to-sheet/issues">open an issue on GitHub</a>.</p>
+  <p><a href="./">About Save to Sheet</a></p>
   <p>Source code: <a href="https://github.com/mateoko-dev/save-to-sheet">github.com/mateoko-dev/save-to-sheet</a></p>
 </main>
 </body>

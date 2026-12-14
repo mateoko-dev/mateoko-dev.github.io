@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Save to Sheet — save products to Google Sheets</title>
+<meta name="description" content="Chrome extension that saves product name, price, SKU, image and link from a store page to your own Google Sheet.">
+<style>
+body{margin:0;background:#1A1C1E;color:#A1A5AA;font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+main{max-width:720px;margin:0 auto;padding:56px 24px 80px}
+h1{color:#F5F4F0;font-size:30px;line-height:1.2;margin:0 0 6px}
+h2{color:#F5F4F0;font-size:18px;margin:32px 0 8px}
+p{margin:0 0 12px} a{color:#9FC1C1} .muted{color:#62666B;font-size:14px}
+ol,ul{margin:0 0 12px;padding-left:22px}
+</style>
+</head>
+<body>
+<main>
+  <h1>Save to Sheet</h1>
+  <p class="muted">Chrome extension “Save to Sheet — Product Clipper”</p>
+  <p>Save to Sheet reads the product on the store page you are looking at and adds it as a row to your own Google Sheet: name, price, currency, SKU, image, link and date.</p>
+
+  <h2>How it works</h2>
+  <ol>
+    <li>Press Connect Google in the settings. The extension creates a spreadsheet in your Google Drive.</li>
+    <li>Open a product page and click the extension icon.</li>
+    <li>Check the fields and press Save.</li>
+  </ol>
+
+  <h2>Why it asks for Google access</h2>
+  <p>The extension needs permission to create that spreadsheet and add rows to it. It uses the <code>drive.file</code> permission, which covers only files the extension created. It cannot see your other Drive files.</p>
+  <p>You can also send products to your own Apps Script web app or Supabase table, without connecting Google.</p>
+
+  <h2>Links</h2>
+  <p><a href="https://chromewebstore.google.com/detail/kinanbolgbpcbegjgknbnpbkgcgkpkci">Chrome Web Store</a></p>
+  <p><a href="https://mateoko-dev.github.io/save-to-sheet/privacy.html">Privacy policy</a></p>
+  <p><a href="https://github.com/mateoko-dev/save-to-sheet">Source code</a> · <a href="https://github.com/mateoko-dev/save-to-sheet/issues">Questions and issues</a></p>
+</main>
+</body>
+</html>
