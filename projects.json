@@ -1,0 +1,163 @@
+{
+  "categories": [
+    {
+      "id": "scraping",
+      "label": "Scraping",
+      "icon": "database"
+    },
+    {
+      "id": "extensions",
+      "label": "Chrome extensions",
+      "icon": "puzzle"
+    },
+    {
+      "id": "websites",
+      "label": "Websites & tools",
+      "icon": "window"
+    }
+  ],
+  "projects": [
+    {
+      "title": "Shopify competitor price monitor",
+      "category": "scraping",
+      "year": 2026,
+      "tag": "runs daily",
+      "summary": "4,305 prices from 3 stores in Google Sheets every morning, plus a Telegram alert when someone drops a price.",
+      "task": "I want to see my competitors' prices in Google Sheets every morning and get a message when someone drops a price.",
+      "built": [
+        "Daily collection of 4,305 product variants from 3 bicycle and e-bike stores on Shopify, scheduled with GitHub Actions",
+        "Price history per variant in Supabase; Google Sheet with price, sale price, % change, stock and link",
+        "Telegram alert when a price drops by 5% or more; public dashboard refreshed after every run"
+      ],
+      "result": "Full run in about a minute. Works with any Shopify store.",
+      "detail": "Shopify shows prices in the visitor's local currency. The collector requests the US market and checks which currency the store actually served, so prices in different currencies are never compared.",
+      "stack": [
+        "Node.js 22",
+        "Supabase",
+        "Google Apps Script",
+        "Telegram Bot API",
+        "GitHub Actions"
+      ],
+      "image": "img/price-monitor-dashboard.png",
+      "links": [
+        {
+          "label": "Live dashboard",
+          "url": "https://mateoko-dev.github.io/shopify-price-monitor/"
+        },
+        {
+          "label": "GitHub",
+          "url": "https://github.com/mateoko-dev/shopify-price-monitor"
+        }
+      ]
+    },
+    {
+      "title": "Save to Sheet: product clipper",
+      "category": "extensions",
+      "year": 2026,
+      "tag": "Manifest V3",
+      "summary": "One click saves a product's name, price, SKU and image from any store page to a Google Sheet or database.",
+      "task": "Our managers copy product cards from supplier sites into a spreadsheet by hand.",
+      "built": [
+        "One click reads name, price, currency, SKU, image and link from the open product page",
+        "Four reading layers: schema.org JSON-LD, microdata, meta tags, page heuristics; any price format",
+        "Sends rows to Google Sheets (Apps Script) or Supabase; right-click and keyboard shortcut for quick save"
+      ],
+      "result": "Reads only the page you click on, with no access to other sites and no developer server.",
+      "stack": [
+        "Chrome Extensions MV3",
+        "JavaScript",
+        "Apps Script",
+        "Supabase RLS"
+      ],
+      "image": "img/save-to-sheet-store-1-popup.png",
+      "links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/mateoko-dev/save-to-sheet"
+        }
+      ]
+    },
+    {
+      "title": "LaserStamp: catalog site for an engraving workshop",
+      "category": "websites",
+      "year": 2026,
+      "tag": "real client · UA / EN",
+      "summary": "Searchable catalog of 227 airbag dies with an admin panel, so the owner updates it himself.",
+      "task": "The workshop's main product is SRS airbag replacement dies. The catalog was a single image assembled in CorelDRAW, re-exported and re-sent to every customer after each change.",
+      "built": [
+        "Searchable catalog of 227 SRS airbag dies in 7 sections: search by number or text, or by the original's size in mm (±1 mm), table and tile views, cart",
+        "Admin panel on Supabase: the owner adds, edits and hides positions, changes all prices by a percentage and sees a price history log",
+        "Static site rebuilt from the database on Publish (or every night), so pages stay fast and indexable; Ukrainian and English versions with SEO markup"
+      ],
+      "result": "The owner keeps the catalog up to date himself. With SEO in two languages, clients now come not only from Ukraine but also from the UK, Spain and Romania. Client: family business.",
+      "stack": [
+        "Astro",
+        "Supabase",
+        "i18n + hreflang",
+        "Schema.org",
+        "Cloudflare"
+      ],
+      "image": "img/laserstamp-catalog.png",
+      "links": [
+        {
+          "label": "Live site",
+          "url": "https://laserstamp.org/en"
+        }
+      ]
+    },
+    {
+      "title": "Imageinfo: Manifest V2 to V3 migration",
+      "category": "extensions",
+      "year": 2026,
+      "tag": "migration",
+      "summary": "A Google-archived extension moved to MV3, with 5 bugs of the original fixed.",
+      "task": "Move an archived Manifest V2 extension to Manifest V3 so it keeps working in current Chrome.",
+      "built": [
+        "Imageinfo from the Google archive migrated to Manifest V3",
+        "Five bugs of the original fixed; tested in Chrome 158",
+        "MIGRATION.md and a diff so every change can be reviewed"
+      ],
+      "result": "A reviewable example of an MV2 to MV3 migration.",
+      "stack": [
+        "Chrome Extensions MV3",
+        "JavaScript"
+      ],
+      "image": "",
+      "links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/mateoko-dev/imageinfo-mv3"
+        }
+      ]
+    }
+  ],
+  "skills": [
+    "Web scraping",
+    "Google Sheets automation",
+    "Supabase",
+    "Chrome extensions MV3",
+    "Node.js",
+    "GitHub Actions",
+    "Astro",
+    "Telegram bots",
+    "SEO basics",
+    "Apps Script"
+  ],
+  "services": [
+    {
+      "title": "Web scraping",
+      "text": "Prices, catalogs or listings collected once or on a schedule, cleaned and delivered to Google Sheets, CSV or a database.",
+      "scene": "scraping"
+    },
+    {
+      "title": "Chrome extensions",
+      "text": "A button in the browser that removes a repetitive step from your team's day. Manifest V3, Chrome Web Store publishing.",
+      "scene": "extension"
+    },
+    {
+      "title": "Websites & internal tools",
+      "text": "Landing pages and small web apps with a real backend: admin panel, catalog, login, leads saved to a table.",
+      "scene": "website"
+    }
+  ]
+}
