@@ -159,5 +159,45 @@
       "text": "Landing pages and small web apps with a real backend: admin panel, catalog, login, leads saved to a table.",
       "scene": "website"
     }
+  ],
+  "process": [
+    {
+      "title": "Brief",
+      "text": "You describe the task. I reply with a plan, a fixed price and a deadline in writing."
+    },
+    {
+      "title": "First version",
+      "text": "I share a working version early, so we fix direction before details."
+    },
+    {
+      "title": "Delivery",
+      "text": "Final code, setup on your accounts, a short guide. Two rounds of changes included."
+    },
+    {
+      "title": "Support",
+      "text": "14 days of free bug fixes. Optional monthly support for scrapers."
+    }
+  ],
+  "facts": [
+    [
+      "Pricing",
+      "Fixed, agreed upfront"
+    ],
+    [
+      "Scope",
+      "Written before start"
+    ],
+    [
+      "Bug fixes",
+      "14 days free"
+    ],
+    [
+      "Handover",
+      "Code + short guide"
+    ],
+    [
+      "Time zone",
+      "UTC+7"
+    ]
   ]
 }
